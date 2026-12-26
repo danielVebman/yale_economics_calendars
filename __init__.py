@@ -19,7 +19,7 @@ def update():
     for source in SOURCES:
         logger.info(f'Updating {source.name}')
         fetch_and_save_events(source=source)
-    update_website(sources=SOURCES)
+    update_website(sources=list(sorted(SOURCES, key=lambda s: s.name)))
 
 
 while True:
